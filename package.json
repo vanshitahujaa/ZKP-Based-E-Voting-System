@@ -1,0 +1,37 @@
+{
+  "name": "secure-evoting",
+  "version": "1.0.0",
+  "description": "Secure Digital Voting System with Blockchain and ZK-Proofs",
+  "main": "index.js",
+  "scripts": {
+    "node": "npx hardhat node",
+    "deploy": "npx hardhat run scripts/deploy.js --network localhost",
+    "setup": "npx hardhat run scripts/setup.js --network localhost",
+    "issuer": "node issuer/index.js",
+    "client": "node client/app.js",
+    "admin": "node admin/dashboard.js",
+    "test": "npx hardhat test",
+    "dev": "concurrently \"npm run node\" \"npx wait-on http://localhost:8545 && npm run deploy && npm run setup\" \"npx wait-on http://localhost:8545 && sleep 5 && npm run issuer\" \"npx wait-on http://localhost:8545 && sleep 10 && npm run client\" \"npx wait-on http://localhost:8545 && sleep 10 && npm run admin\"",
+    "dev:win": "concurrently \"npm run node\" \"timeout /t 5 >nul && npm run deploy && npm run setup\" \"timeout /t 10 >nul && npm run issuer\" \"timeout /t 15 >nul && npm run client\" \"timeout /t 15 >nul && npm run admin\"",
+    "start": "npm run dev"
+  },
+  "dependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.0",
+    "@openzeppelin/contracts": "^5.0.0",
+    "axios": "^1.6.0",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "ethers": "^6.9.0",
+    "express": "^4.18.2",
+    "hardhat": "^2.19.0",
+    "morgan": "^1.10.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.0",
+    "chai": "^4.3.10",
+    "concurrently": "^8.2.0",
+    "wait-on": "^7.0.1"
+  }
+}

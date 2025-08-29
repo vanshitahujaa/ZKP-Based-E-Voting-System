@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Digital Voting System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗳️ Secure Digital Voting System</h1>
+            <p>Powered by Blockchain & Zero-Knowledge Proofs</p>
+        </header>
+
+        <main>
+            <!-- Registration Section -->
+            <section id="registration" class="card">
+                <h2>Step 1: Voter Registration</h2>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="aadhaar">Aadhaar Number</label>
+                        <input type="text" id="aadhaar" maxlength="12" pattern="\d{12}" required>
+                        <small>Enter your 12-digit Aadhaar number</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="biometric">Biometric Type</label>
+                        <select id="biometric" required>
+                            <option value="">Select...</option>
+                            <option value="fingerprint">Fingerprint</option>
+                            <option value="iris">Iris Scan</option>
+                            <option value="face">Face Recognition</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+                <div id="registrationResult" class="result"></div>
+            </section>
+
+            <!-- Voting Section -->
+            <section id="voting" class="card" style="display: none;">
+                <h2>Step 2: Cast Your Vote</h2>
+                <div id="candidates" class="candidates-grid"></div>
+                <button id="submitVote" class="btn btn-success" disabled>Submit Vote</button>
+                <div id="votingResult" class="result"></div>
+            </section>
+
+            <!-- Status Section -->
+            <section id="status" class="card">
+                <h2>Election Status</h2>
+                <div id="electionStatus">
+                    <div class="status-item">
+                        <span>Status:</span>
+                        <span id="votingStatus">Loading...</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Total Votes:</span>
+                        <span id="totalVotes">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Registered Voters:</span>
+                        <span id="registeredVoters">0</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2025 Government of India - Digital Voting Initiative</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

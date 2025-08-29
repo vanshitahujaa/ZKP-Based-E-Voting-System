@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-vote-yea"></i>
+            <h2>Election Admin</h2>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+            <a href="#" class="nav-item" data-section="candidates">
+                <i class="fas fa-users"></i>
+                Candidates
+            </a>
+            <a href="#" class="nav-item" data-section="results">
+                <i class="fas fa-chart-bar"></i>
+                Results
+            </a>
+            <a href="#" class="nav-item" data-section="voters">
+                <i class="fas fa-user-check"></i>
+                Voters
+            </a>
+            <a href="#" class="nav-item" data-section="system">
+                <i class="fas fa-cog"></i>
+                System
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header class="header">
+            <h1 id="pageTitle">Election Dashboard</h1>
+            <div class="header-actions">
+                <div class="status-indicator" id="systemStatus">
+                    <i class="fas fa-circle"></i>
+                    <span>System Online</span>
+                </div>
+                <button id="refreshBtn" class="btn btn-secondary">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-vote-yea"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalVotes">0</h3>
+                        <p>Total Votes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="registeredVoters">0</h3>
+                        <p>Registered Voters</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="candidateCount">0</h3>
+                        <p>Candidates</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="turnoutRate">0%</h3>
+                        <p>Turnout Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Election Control</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="control-section">
+                            <div class="status-display">
+                                <span>Voting Status:</span>
+                                <span id="votingStatus" class="status-badge">Loading...</span>
+                            </div>
+                            <button id="toggleVotingBtn" class="btn btn-primary">
+                                <i class="fas fa-power-off"></i>
+                                Toggle Voting
+                            </button>
+                        </div>
+                        <div class="election-info">
+                            <div class="info-item">
+                                <label>Election ID:</label>
+                                <span id="electionId">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Merkle Root:</label>
+                                <span id="merkleRoot" class="mono">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentVotes" class="activity-list">
+                            <div class="loading">Loading recent votes...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Candidates Section -->
+        <section id="candidates" class="content-section">
+            <div class="section-header">
+                <h2>Candidate Management</h2>
+                <button id="addCandidateBtn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Add Candidate
+                </button>
+            </div>
+
+            <!-- Add Candidate Form -->
+            <div id="addCandidateForm" class="card form-card" style="display: none;">
+                <div class="card-header">
+                    <h3>Add New Candidate</h3>
+                    <button id="cancelAddBtn" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <form id="candidateForm">
+                        <div class="form-group">
+                            <label for="candidateId">Candidate ID</label>
+                            <input type="number" id="candidateId" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="candidateName">Candidate Name</label>
+                            <input type="text" id="candidateName" required maxlength="100">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i>
+                                Add Candidate
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Candidates List -->
+            <div class="card">
+                <div class="card-body">
+                    <div id="candidatesList" class="candidates-table">
+                        <div class="loading">Loading candidates...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="content-section">
+            <div class="section-header">
+                <h2>Election Results</h2>
+                <button id="exportResultsBtn" class="btn btn-secondary">
+                    <i class="fas fa-download"></i>
+                    Export Results
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div id="resultsChart" class="results-container">
+                        <div class="loading">Loading results...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Voters Section -->
+        <section id="voters" class="content-section">
+            <div class="section-header">
+                <h2>Voter Management</h2>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="voter-stats">
+                        <div class="stat-item">
+                            <h4 id="voterRegistered">0</h4>
+                            <p>Registered</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 id="voterVoted">0</h4>
+                            <p>Voted</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 id="voterPending">0</h4>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- System Section -->
+        <section id="system" class="content-section">
+            <div class="section-header">
+                <h2>System Health</h2>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>System Status</h3>
+                </div>
+                <div class="card-body">
+                    <div id="systemHealth" class="system-health">
+                        <div class="loading">Loading system health...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <i class="notification-icon"></i>
+            <span class="notification-message"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+# Node modules
+node_modules/
+**/node_modules/
+
+# Hardhat build artifacts and cache
+artifacts/
+cache/
+
+# Deployment files (optional, if you don’t want to track deployments)
+deployments/
+
+# Environment variables
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor settings
+.vscode/
+.idea/
+*.swp
+
+# Hardhat coverage reports
+coverage/
+coverage.json
+
+# Client build (if you use React/Vite/Next)
+client/build/
+client/dist/
+
+# Lock files (optional: keep if you want deterministic installs)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
